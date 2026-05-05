@@ -1,0 +1,46 @@
+{
+  "id": "1x1-standard",
+  "name": "1x1 Standard",
+  "tag_size": "1x1",
+  "elements": [
+    {
+      "type": "text",
+      "field": "item_name",
+      "x_mm": "center",
+      "y_mm": 0.5,
+      "max_width_mm": 22,
+      "max_size_px": 18,
+      "min_size_px": 12,
+      "bold": true
+    },
+    {
+      "type": "text",
+      "field": "price",
+      "prefix": "$",
+      "x_mm": "center",
+      "y_mm": 4,
+      "font_size_px": 28,
+      "bold": true,
+      "if_present": true
+    },
+    {
+      "type": "barcode",
+      "field": "barcode",
+      "format": "CODE128",
+      "x_mm": "center",
+      "y_mm": 12,
+      "height_dots": 60,
+      "narrow_dots": 1,
+      "max_width_mm": 22,
+      "if_present": true
+    },
+    {
+      "type": "text",
+      "field": "sku",
+      "x_mm": "center",
+      "y_mm": 20,
+      "font_size_px": 14,
+      "if_present": true
+    }
+  ]
+}

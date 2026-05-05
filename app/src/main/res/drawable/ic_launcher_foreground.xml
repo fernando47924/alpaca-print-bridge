@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple printer + barcode glyph. Centered in the 108x108 adaptive
+         icon viewport with a 1:1 safe zone of 72dp. -->
+    <group
+        android:translateX="22"
+        android:translateY="22">
+        <!-- Printer body -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M10,18 L54,18 L54,42 L10,42 Z" />
+        <!-- Top strip -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M16,12 L48,12 L48,18 L16,18 Z" />
+        <!-- Output label / barcode lines -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M18,42 L46,42 L46,58 L18,58 Z" />
+        <path
+            android:fillColor="#0A6E5C"
+            android:pathData="M21,46 L23,46 L23,54 L21,54 Z" />
+        <path
+            android:fillColor="#0A6E5C"
+            android:pathData="M25,46 L26,46 L26,54 L25,54 Z" />
+        <path
+            android:fillColor="#0A6E5C"
+            android:pathData="M28,46 L31,46 L31,54 L28,54 Z" />
+        <path
+            android:fillColor="#0A6E5C"
+            android:pathData="M33,46 L34,46 L34,54 L33,54 Z" />
+        <path
+            android:fillColor="#0A6E5C"
+            android:pathData="M36,46 L39,46 L39,54 L36,54 Z" />
+        <path
+            android:fillColor="#0A6E5C"
+            android:pathData="M41,46 L43,46 L43,54 L41,54 Z" />
+    </group>
+</vector>

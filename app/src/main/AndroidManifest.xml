@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      USB Host is required to talk to the SP310. Tablets without OTG
+      support cannot install the app — Play Store filters this out
+      automatically based on the uses-feature below.
+    -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="true" />
+
+    <!-- Foreground service permission. We use dataSync because the bridge
+         primarily exposes a localhost HTTP server (USB I/O is incidental
+         to fulfilling print requests). connectedDevice was tried earlier
+         but caused a SecurityException on this device fleet. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Boot receiver -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Notifications (Android 13+) — needed for the foreground service notification -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- INTERNET is required by NanoHTTPD even though we only bind to
+         loopback. Android's permission model doesn't distinguish. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AlpacaPrintBridge"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+              Auto-launch the activity when the SP310 (or another TSPL
+              printer in usb_device_filter.xml) is plugged in. This means
+              first-time setup is one tap: plug in printer → activity
+              opens → user taps "Allow" on the permission dialog.
+            -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_device_filter" />
+        </activity>
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.QueueActivity"
+            android:exported="false"
+            android:label="@string/queue_screen_title"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.CustomPrintActivity"
+            android:exported="false"
+            android:label="@string/custom_print_title"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.PreviewActivity"
+            android:exported="false"
+            android:label="@string/preview_title"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.PreviewHistoryActivity"
+            android:exported="false"
+            android:label="@string/preview_history_title"
+            android:parentActivityName=".ui.PreviewActivity" />
+
+        <!--
+          Long-running service. foregroundServiceType is required on Android
+          14+. dataSync only — connectedDevice triggered SecurityException
+          on the target tablet fleet.
+        -->
+        <service
+            android:name=".PrintBridgeService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!--
+          Receivers:
+            - BOOT_COMPLETED so the bridge is ready when AlpacaBOS opens.
+            - USB_DEVICE_ATTACHED as a background entry point. The activity
+              filter above handles foreground attach; this one is for when
+              the device is locked or our app isn't already in memory.
+        -->
+        <receiver
+            android:name=".StartupReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_device_filter" />
+        </receiver>
+
+    </application>
+</manifest>

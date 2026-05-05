@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+.cxx/
+captures/
+
+# Output APKs / AABs
+*.apk
+*.aab
+
+# Native build
+.externalNativeBuild/
+
+# Keystore — provisioned by the deploy pipeline, not committed
+*.jks
+*.keystore
+keystore.properties
+
+# OS
+.DS_Store
+Thumbs.db

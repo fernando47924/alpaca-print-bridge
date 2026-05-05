@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AlpacaBOS Print Bridge</string>
+    <string name="settings_title">Settings</string>
+
+    <!-- Status messages -->
+    <string name="status_no_printer">No SP310 printer detected.\nPlug it into the tablet via USB-OTG.</string>
+    <string name="status_needs_permission">Found %1$s.\nTap below to grant USB access.</string>
+    <string name="status_connected">Connected: %1$s\nVID: %2$s · PID: %3$s</string>
+
+    <string name="bridge_port_template">Bridge listening on http://127.0.0.1:%1$d</string>
+
+    <!-- Buttons -->
+    <string name="btn_grant_access">Grant USB access</string>
+    <string name="btn_check_again">Check again</string>
+    <string name="btn_reconnect">Reconnect</string>
+    <string name="btn_disconnect">Disconnect</string>
+    <string name="disconnect_confirm_title">Disconnect bridge?</string>
+    <string name="disconnect_confirm_message">This will stop the bridge service. Print requests from AlpacaBOS will fail until you reconnect.</string>
+    <string name="status_bridge_stopped">Bridge stopped. Tap Reconnect to start it again.</string>
+    <string name="toast_disconnected">Bridge disconnected.</string>
+    <string name="btn_test_print">Test print</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_save">Save</string>
+
+    <!-- Toasts -->
+    <string name="toast_no_printer_detected">No printer detected. Check USB cable.</string>
+    <string name="toast_reconnecting">Reconnecting bridge service\u2026</string>
+    <string name="toast_reconnect_succeeded">Bridge reconnected successfully.</string>
+    <string name="error_reconnect_failed">Reconnect failed. Bridge not responding \u2014 try restarting the app.</string>
+    <string name="toast_test_succeeded">Test print sent. If no label appeared, check the printer (paper, head, jam, red light).</string>
+    <string name="toast_test_submitted">Test print queued. If no label appears, check the printer.</string>
+    <string name="toast_test_partial">Printed %1$d of %2$d labels. If incomplete, check the printer.</string>
+    <string name="toast_test_queued">Test print: %1$s</string>
+
+    <!-- Settings screen -->
+    <string name="settings_port">HTTP port</string>
+    <string name="settings_default_size">Default label size</string>
+    <string name="settings_density">Print darkness</string>
+    <string name="settings_speed">Print speed</string>
+    <string name="settings_gap">Gap between labels (mm)</string>
+    <string name="settings_paper_type">Paper type</string>
+    <string name="settings_paper_type_desc">Choose \"Label roll\" for sticker rolls with gaps. Choose \"Continuous\" for receipt rolls without gaps. Using the wrong setting causes paper to feed continuously or labels to misalign.</string>
+    <string name="settings_calibration_header">Calibration</string>
+    <string name="settings_calibration_desc">The selected size below is also used as your default label size. Each label size has its own text and barcode offsets.</string>
+    <string name="settings_calibration_size">Label size</string>
+    <string name="settings_template">Active template</string>
+    <string name="preview_title">Print Preview</string>
+    <string name="preview_image_desc">Preview of the most recent print</string>
+    <string name="preview_empty">No prints yet. Send a label from AlpacaBOS to see it here.</string>
+    <string name="preview_refresh">Refresh</string>
+    <string name="preview_history">View Past Prints</string>
+    <string name="preview_prev">‹ Previous</string>
+    <string name="preview_next">Next ›</string>
+    <string name="preview_position">%1$d of %2$d</string>
+    <string name="preview_reprint">Print Again</string>
+    <string name="preview_reprint_quantity_title">Reprint how many?</string>
+    <string name="preview_reprint_quantity_hint">Quantity</string>
+    <string name="preview_reprint_queued">Reprint queued (×%1$d)</string>
+    <string name="preview_reprint_failed">Couldn\'t reprint — printer not connected.</string>
+
+    <string name="custom_print_title">Custom Print</string>
+    <string name="custom_print_button">Print Custom Label</string>
+    <string name="custom_print_open">Custom Print</string>
+    <string name="custom_print_mode_simple">Simple Text</string>
+    <string name="custom_print_mode_fields">Custom Item</string>
+    <string name="custom_print_size">Tag size</string>
+    <string name="custom_print_text">Text to print</string>
+    <string name="custom_print_text_hint">Type any text — fills the whole label</string>
+    <string name="custom_print_item_name">Item name</string>
+    <string name="custom_print_item_name_hint">e.g. Garden Mulch</string>
+    <string name="custom_print_price">Price</string>
+    <string name="custom_print_price_hint">e.g. 12.95</string>
+    <string name="custom_print_sku">SKU</string>
+    <string name="custom_print_sku_hint">e.g. MLCH12</string>
+    <string name="custom_print_barcode">Barcode value</string>
+    <string name="custom_print_barcode_hint">Leave blank to use SKU</string>
+    <string name="custom_print_barcode_desc">If left blank, the SKU is used as the barcode value.</string>
+    <string name="custom_print_quantity">Quantity</string>
+    <string name="custom_print_empty_text">Type some text to print.</string>
+    <string name="custom_print_empty_name">Enter at least an item name.</string>
+    <string name="custom_print_queued">Queued for print (×%1$d)</string>
+    <string name="custom_print_failed">Couldn\'t print — printer not connected.</string>
+    <string name="preview_history_title">Past Prints</string>
+    <string name="preview_history_empty">No past prints. Print labels from AlpacaBOS and they\'ll show up here.</string>
+    <string name="preview_button">View Last Print</string>
+    <string name="preview_button_settings">Preview This Template</string>
+    <string name="settings_text_offset">Text X offset</string>
+    <string name="settings_barcode_offset">Barcode X offset</string>
+    <string name="settings_reset_calibration">Reset all to defaults</string>
+    <string name="settings_reset_confirm_title">Reset all settings?</string>
+    <string name="settings_reset_confirm_message">This will restore every option on this screen — port, font, darkness, speed, gap, all label calibration offsets, and switches — to their factory defaults. The change is staged on screen but takes effect only when you tap Save.</string>
+    <string name="settings_reset_confirm_yes">Reset</string>
+    <!-- Error messages shown when a Test Print attempt fails. -->
+    <string name="error_no_printer">No printer connected. Plug in your SP310 via USB-OTG.</string>
+    <string name="error_no_permission">USB access not granted. Tap "Grant access" first.</string>
+    <string name="error_queue_full">Print queue is full. Wait for current jobs to finish.</string>
+    <string name="error_invalid_request">Bridge rejected the test request. Likely a bug \u2014 please report.</string>
+    <string name="error_bridge_unreachable">Bridge service not responding. Try restarting the app.</string>
+    <string name="error_bridge_unreachable_with_detail">Bridge not responding (%1$s). Try restarting the app.</string>
+    <string name="error_printer_hardware">Printer connected but couldn\'t print. Check paper, head, jam (red light).</string>
+    <string name="error_generic">Test print failed (HTTP %1$d). Check bridge logs.</string>
+
+    <!-- Queue management screen -->
+    <string name="btn_view_queue">View print queue</string>
+    <string name="queue_screen_title">Print queue</string>
+    <string name="queue_empty">No jobs in the queue.</string>
+    <string name="queue_bridge_unreachable">Bridge service is not running. Tap Reconnect on the main screen to start it.</string>
+    <string name="queue_clear_all">Clear all jobs and history</string>
+    <string name="queue_clear_confirm_title">Clear queue?</string>
+    <string name="queue_clear_confirm_message">This cancels every queued job and clears all completed history. The currently-printing job (if any) will finish.</string>
+    <string name="queue_clear_confirm_yes">Clear</string>
+    <string name="queue_cleared">Queue cleared.</string>
+    <string name="queue_clear_failed">Failed to clear queue. Bridge may be unreachable.</string>
+    <string name="queue_delete_failed">Failed to delete job. Try again.</string>
+    <string name="queue_cannot_cancel_printing">Cannot cancel a job that is currently printing.</string>
+    <string name="queue_progress_format">%1$d / %2$d labels</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+
+    <!-- Job state labels -->
+    <string name="state_queued">Queued</string>
+    <string name="state_printing">Printing</string>
+    <string name="state_retrying">Retrying</string>
+    <string name="state_done">Done</string>
+    <string name="state_failed">Failed</string>
+    <string name="state_dropped">Dropped</string>
+    <string name="state_cancelled">Cancelled</string>
+    <string name="settings_allow_any_origin">Allow non-localhost requests</string>
+    <string name="settings_allow_any_origin_desc">Enable only if AlpacaBOS is served from a remote URL.</string>
+    <string name="settings_start_on_boot">Start automatically on boot</string>
+    <string name="density_value">Darkness: %1$d / 15</string>
+    <string name="speed_value">Speed: %1$d ips</string>
+    <string name="text_offset_value">Text X offset: %1$+d dots</string>
+    <string name="barcode_offset_value">Barcode X offset: %1$+d dots</string>
+</resources>

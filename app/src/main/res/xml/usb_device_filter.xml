@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  USB device filter. The manifest receivers and activities only fire when
+  a device matching one of these entries is attached. Vendor and product
+  IDs are decimal — Android requires this even though every USB document
+  in the world quotes them in hex.
+
+  When adding a new printer, also add the (vendorId, productId) pair to
+  Sp310UsbDriver.KNOWN_PRINTERS so connect() recognizes it.
+-->
+<resources>
+    <!-- iDPRT SP310 / SP320 (Xiamen Hanin Electronic Technology) -->
+    <usb-device vendor-id="1155" product-id="22339" />  <!-- 0x0483 / 0x5743 -->
+    <usb-device vendor-id="1155" product-id="22336" />  <!-- 0x0483 / 0x5740 -->
+    <usb-device vendor-id="8401" product-id="28680" />  <!-- 0x20D1 / 0x7008 -->
+
+    <!-- TSC TDP-225 — confirmed TSPL-compatible -->
+    <usb-device vendor-id="4070" product-id="33054" />  <!-- 0x0FE6 / 0x811E -->
+
+    <!--
+      Generic catch-all: any USB printer-class device. The Android USB
+      framework treats this filter as a fallback when explicit VID/PID
+      pairs don't match. Most users won't hit this branch — the explicit
+      entries above cover the printers we ship with.
+    -->
+    <usb-device class="7" />  <!-- USB_CLASS_PRINTER -->
+</resources>

@@ -1,0 +1,46 @@
+{
+  "id": "3x1-standard",
+  "name": "3x1 Standard",
+  "tag_size": "3x1",
+  "elements": [
+    {
+      "type": "text",
+      "field": "item_name",
+      "x_mm": "center",
+      "y_mm": 0.5,
+      "max_width_mm": 70,
+      "max_size_px": 36,
+      "min_size_px": 20,
+      "bold": true
+    },
+    {
+      "type": "text",
+      "field": "price",
+      "prefix": "$",
+      "x_mm": "center",
+      "y_mm": 6,
+      "font_size_px": 56,
+      "bold": true,
+      "if_present": true
+    },
+    {
+      "type": "barcode",
+      "field": "barcode",
+      "format": "CODE128",
+      "x_mm": "center",
+      "y_mm": 14.5,
+      "height_dots": 50,
+      "narrow_dots": 2,
+      "max_width_mm": 65,
+      "if_present": true
+    },
+    {
+      "type": "text",
+      "field": "sku",
+      "x_mm": "center",
+      "y_mm": 22,
+      "font_size_px": 18,
+      "if_present": true
+    }
+  ]
+}

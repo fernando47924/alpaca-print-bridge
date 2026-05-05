@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.AlpacaPrintBridge" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#0A6E5C</item>
+        <item name="colorPrimaryVariant">#085347</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorAccent">#F5A623</item>
+        <item name="android:statusBarColor" tools:targetApi="l">#085347</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+</resources>

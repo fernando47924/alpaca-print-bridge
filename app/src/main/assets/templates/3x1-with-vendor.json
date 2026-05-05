@@ -1,0 +1,54 @@
+{
+  "id": "3x1-with-vendor",
+  "name": "3x1 with Vendor",
+  "tag_size": "3x1",
+  "elements": [
+    {
+      "type": "text",
+      "field": "item_name",
+      "x_mm": "center",
+      "y_mm": 0.5,
+      "max_width_mm": 70,
+      "max_size_px": 32,
+      "min_size_px": 18,
+      "bold": true
+    },
+    {
+      "type": "text",
+      "field": "vendor",
+      "x_mm": "center",
+      "y_mm": 5.5,
+      "font_size_px": 14,
+      "if_present": true
+    },
+    {
+      "type": "text",
+      "field": "price",
+      "prefix": "$",
+      "x_mm": "center",
+      "y_mm": 8,
+      "font_size_px": 48,
+      "bold": true,
+      "if_present": true
+    },
+    {
+      "type": "barcode",
+      "field": "barcode",
+      "format": "CODE128",
+      "x_mm": "center",
+      "y_mm": 14,
+      "height_dots": 45,
+      "narrow_dots": 2,
+      "max_width_mm": 65,
+      "if_present": true
+    },
+    {
+      "type": "text",
+      "field": "sku",
+      "x_mm": "center",
+      "y_mm": 22,
+      "font_size_px": 18,
+      "if_present": true
+    }
+  ]
+}

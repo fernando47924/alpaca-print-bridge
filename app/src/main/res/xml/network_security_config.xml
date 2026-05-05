@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network security configuration.
+
+  Android 9+ blocks plain HTTP by default. Our bridge runs an HTTP
+  server on localhost (127.0.0.1) for the AlpacaBOS web app to call
+  into; we never use HTTPS for loopback because there's no meaningful
+  threat model for traffic that never leaves the device. This config
+  allowlists exactly that case (cleartext-permitted=true for 127.0.0.1)
+  while keeping the strict-by-default policy for any other host.
+
+  Without this file, internal HTTP calls from MainActivity to its own
+  bridge service throw "Cleartext HTTP traffic to 127.0.0.1 not
+  permitted by network security policy."
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

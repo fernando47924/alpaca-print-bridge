@@ -1,0 +1,54 @@
+{
+  "id": "2x2-standard",
+  "name": "2x2 Standard",
+  "tag_size": "2x2",
+  "elements": [
+    {
+      "type": "text",
+      "field": "item_name",
+      "x_mm": "center",
+      "y_mm": 2,
+      "max_width_mm": 46,
+      "max_size_px": 36,
+      "min_size_px": 18,
+      "bold": true
+    },
+    {
+      "type": "text",
+      "field": "vendor",
+      "x_mm": "center",
+      "y_mm": 13,
+      "font_size_px": 16,
+      "if_present": true
+    },
+    {
+      "type": "text",
+      "field": "price",
+      "prefix": "$",
+      "x_mm": "center",
+      "y_mm": 17,
+      "font_size_px": 56,
+      "bold": true,
+      "if_present": true
+    },
+    {
+      "type": "barcode",
+      "field": "barcode",
+      "format": "CODE128",
+      "x_mm": "center",
+      "y_mm": 32,
+      "height_dots": 60,
+      "narrow_dots": 2,
+      "max_width_mm": 42,
+      "if_present": true
+    },
+    {
+      "type": "text",
+      "field": "sku",
+      "x_mm": "center",
+      "y_mm": 45,
+      "font_size_px": 16,
+      "if_present": true
+    }
+  ]
+}
